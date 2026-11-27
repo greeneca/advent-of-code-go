@@ -1,0 +1,42 @@
+#! /bin/zsh
+
+# usage `gen <year> <day>`
+
+year=$1
+day=$2
+folder="aoc$1"
+file="day$2.go"
+
+if [ ! -d  $folder ]; then
+    mkdir $folder
+    sed -i'' -e "s/\(\s*\)\/\/ Import more years/\1\"github.com\/greeneca\/advent-of-code-go\/$folder\"\n\1\/\/ Import more years/" "aoc.go"
+    sed -i'' -e "s/\(\s*\)\/\/ Add more years/\1case $year:\n\\t\\treturn $folder.GetProblems(), nil\n\1\/\/ Add more years/" "aoc.go"
+    rm aoc.go-e
+    year_text="package $folder
+
+func GetProblems() map[string]func([]string) string {
+\treturn map[string]func([]string) string{
+\t// Add more days
+\t}
+}"
+    echo "$year_text" > "$folder/$folder.go"
+fi
+
+if [ ! -f $folder/$file ]; then
+    part1="day${day}Part1"
+    part2="day${day}Part2"
+    sed -i'' -e "s/\(\s*\)\/\/ Add more days/\\t\"$part1\": $part1,\n\\t\\t\"$part2\": $part2,\n\\t\/\/ Add more days/" "$folder/$folder.go"
+    rm "$folder/$folder.go-e"
+    day_text="package $folder
+
+func day${day}Part1(data []string) string {
+\t// Part 1
+\treturn \"\"
+}
+
+func day${day}Part2(data []string) string {
+\t// Part 2
+\treturn \"\"
+}"
+    echo "$day_text" > "$folder/$file"
+fi

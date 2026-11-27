@@ -10,6 +10,7 @@ import (
 
 	"github.com/greeneca/advent-of-code-go/aoc2017"
 	"github.com/greeneca/advent-of-code-go/aoc2025"
+	// Import more years
 	api "github.com/greeneca/advent-of-code-go/aocApi"
 )
 
@@ -19,7 +20,7 @@ func getYear(year int) (map[string]func([]string)string, error) {
 		return aoc2017.GetProblems(), nil
 	case 2025:
 		return aoc2025.GetProblems(), nil
-	// Add more years here as needed
+	// Add more years
 	default:
 		return nil, errors.New("Year not yet implemented")
 	}
